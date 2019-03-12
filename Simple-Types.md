@@ -1,0 +1,77 @@
+# Simple Types
+
+Simple types are small types, that are copyable and do do have value semantics. They are in general layouted as closely to their original C++ type as possible. Examples are `Point`, `Rect`, but also `RRect` (a rect with rounded corners) and all enum types and bitflags types.
+
+If the type can be represented as a bit-for-bit in Rust, it should be marked `NativeTransmutable<[CppType]> for [RustType] {}`, which adds a few functions into scope that can be used to access instances of the C++ / Rust type without copying it.
+
+## Conversions
+
+Simple Types that can be converted _unambiguously_ from a more generic type (like a tuple) or from a type that represents a subset of values, should support a `From<>` trait for that _simpler_ type. 
+
+A simpler type _must_ be converted with a [total _and_ injective](https://en.wikipedia.org/wiki/Partial_function) function (meaning that the conversion function is never allowed to fail and converts _all_ input values to _distinct_ output values).
+
+Simple Types that are passed by value _and_ support conversions implemented through the `From<>` trait should 
+
+## Functions that take Simple Types
+
+Simple Types that are recommended by clippy to be passed by value and so are _cheap_ to copy (usually with no more than three primitive types), _must_ be passed as value. Examples are `Point`, `Size`.
+
+Functions accepting simple types that are passed by value _should_ be generic and accept the type as `Into<T>` trait.
+
+Simple Types that are recommended to be passed by references, _must_ be passed as reference. Examples are `Rect`, `RRect`.
+
+Functions accepting simple types that are passed by reference _should_ be generic and accept the type as a `AsRef<T>` trait.
+
+## Simple Enum Types
+
+Enum types and their constants are defined in Rust with the following attributes (to be discussed):
+
+```rust
+#[derive(Copy, Clone, PartialEq, Eq, Debug)]
+#[repr(RT)]
+```
+
+Where `RT` is the representation integer type, currently this is either `u8` or `i32`.
+
+The enum itself is declared like a regular Rust enum:
+
+```rust
+pub enum ClipOp {
+    Difference = SkClipOp::kDifference as _,
+    Intersect = SkClipOp::kIntersect as _
+}
+```
+
+In addition to that, the `NativeTransmutable` trait needs to be implemented and a small test function to proove that the representation type matches in size:
+
+```rust
+impl NativeTransmutable<SkClipOp> for ClipOp {}
+#[test] fn test_clip_op_layout() { ClipOp::test_layout() }
+```
+
+To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, `to_native()`. 
+
+Currently these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values were added.
+
+References can be converted without copying by `native()` and `native_mut()` which also should work for when these types are used as arrays or slices.
+
+## Bitflags Types
+
+are defined by using the `bitflags!` macro from the [bitflags crate](https://docs.rs/bitflags/1.0.4/bitflags/).
+
+For example:
+
+```rust
+bitflags! {
+    pub struct PathSegmentMask: u32 {
+        const LINE = SkPath_SegmentMask::kLine_SegmentMask as _;
+        const QUAD = SkPath_SegmentMask::kQuad_SegmentMask as _;
+        const CONIC = SkPath_SegmentMask::kConic_SegmentMask as _;
+        const CUBIC = SkPath_SegmentMask::kCubic_SegmentMask as _;
+    }
+}
+```
+
+To convert from a C++ bitflag enum to Rust, the function `from_bits_truncate` _must_ be used, so that it's guaranteed that no invalid bits can appear in the Rust representation of that type.
+
+To convert a Rust bitflag enum to C++, the function `bits` _should_ be used.
