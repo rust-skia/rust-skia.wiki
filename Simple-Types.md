@@ -57,6 +57,26 @@ Currently these conversion function don't verify if the C++ enum values are vali
 
 References can be converted without copying by `native()` and `native_mut()` which also should work for when these types are used as arrays or slices.
 
+## Simple Value Types
+
+Value types are defined in Rust as [newtypes](https://doc.rust-lang.org/rust-by-example/generics/new_types.html) with the following attributes:
+
+```rust
+#[derive(Copy, Clone)]
+#[repr(transparent)]
+```
+
+The value type is declared as a newtype and implements the `NativeTransmutable` trait, for example:
+
+```rust
+struct Matrix(SkMatrix);
+
+impl NativeTransmutable<SkMatrix> for Matrix {}
+#[test] fn test_matrix_layout() { Matrix::test_layout() }
+```
+
+Like enum types, values can be converted from and to C++ with `from_native()` and `into_native()`. And references can be converted to native references or pointers with `native()` and `native_mut()`.
+
 ## Bitflags Types
 
 are defined by using the `bitflags!` macro from the [bitflags crate](https://docs.rs/bitflags/1.0.4/bitflags/).
