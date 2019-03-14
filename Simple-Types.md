@@ -1,8 +1,12 @@
 # Simple Types
 
-Simple types are small types, that are copyable and do do have value semantics. They are in general layouted as closely to their original C++ type as possible. Examples are `Point`, `Rect`, but also `RRect` (a rect with rounded corners) and all enum types and bitflags types.
+Simple types are small types, that are copyable and do do have value semantics. They are in general layouted as closely to their original C++ type as possible. Examples are `Point`, `Rect`, but also `Matrix` and `RRect` (a rect with rounded corners) and all enum types and bitflags types.
 
-If the type can be represented as a bit-for-bit in Rust, it should be marked `NativeTransmutable<[CppType]> for [RustType] {}`, which adds a few functions into scope that can be used to access instances of the C++ / Rust type without copying it.
+If the type can be represented as a bit-for-bit in Rust, it should be marked as
+
+`NativeTransmutable<[CppType]> for [RustType] {}`, 
+
+which adds a few functions into scope that can be used to access instances of the C++ / Rust type without copying it.
 
 ## Conversions
 
@@ -10,15 +14,13 @@ Simple Types that can be converted _unambiguously_ from a more generic type (lik
 
 A simpler type _must_ be converted with a [total _and_ injective](https://en.wikipedia.org/wiki/Partial_function) function (meaning that the conversion function is never allowed to fail and converts _all_ input values to _distinct_ output values).
 
-Simple Types that are passed by value _and_ support conversions implemented through the `From<>` trait should 
-
 ## Functions that take Simple Types
 
-Simple Types that are recommended by clippy to be passed by value and so are _cheap_ to copy (usually with no more than three primitive types), _must_ be passed as value. Examples are `Point`, `Size`.
+Simple Types that are recommended by [clippy](https://github.com/rust-lang/rust-clippy) to be passed by value and so are _cheap_ to copy (usually with no more than three primitive types), _must_ be passed as value. Examples are `Point`, `Size`.
 
 Functions accepting simple types that are passed by value _should_ be generic and accept the type as `Into<T>` trait.
 
-Simple Types that are recommended to be passed by references, _must_ be passed as reference. Examples are `Rect`, `RRect`.
+Simple Types that are recommended to be passed by reference, _must_ be passed as reference. Examples are `Rect`, `RRect`.
 
 Functions accepting simple types that are passed by reference _should_ be generic and accept the type as a `AsRef<T>` trait.
 
@@ -49,7 +51,7 @@ impl NativeTransmutable<SkClipOp> for ClipOp {}
 #[test] fn test_clip_op_layout() { ClipOp::test_layout() }
 ```
 
-To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, `to_native()`. 
+To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, `into_native()`. 
 
 Currently these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values were added.
 
