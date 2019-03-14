@@ -1,10 +1,10 @@
 ## Wrapper Types
 
-When we started to create the bindings, we needed to create a number of different wrapper types. This page attempts to explain them starting with the most complex one.
+When we started to create the bindings, we needed to create wrapper types. This page attempts to explain them.
 
 #### Interfacing
 
-In general, and for all handle types, the native instance of the handle can be accessed by calling `.native()` or `.native_mut()`, which returns a reference to instance's type. These two functions are usually used to call into other bindgen generated C++ functions by implicitly converting the reference into a pointer.
+In general, and for all handle types, the native instance of the handle can be accessed by wit the `.native()` or `.native_mut() `functions, which return a reference to instance's type. These two functions are used to convert a rust instace into a native instance and may be used to call bindgen generated C++ functions.
 
 ### `RCHandle<T>`
 
@@ -12,7 +12,7 @@ A wrapper type that is used to for a reference counted type. It is internally re
 
 `RCHandle` _requires_ the trait `NativeRefCounted` to be implemented on the native type. If the reference counter is managed by the base class `SkRefCntBase`, the simpler trait `NativeRefCountedBase` _must_ be implemented instead.
 
-At the time of this writing, `RCHandle` based type support single threaded shared mutability, its `clone()` makes a copy of the handle and its pointer and increases the reference count. Its `drop()` function decreases the reference count.
+At the time of this writing, `RCHandle` based type support single threaded shared mutability, its `clone()` function copies the handle and its pointer and increases the reference count of the native instance. Its `drop()` function decreases the reference count.
 
 #### Declaration
 
@@ -55,11 +55,12 @@ impl RCHandle<SkData> {
 
 #### Interfacing
 
-As a general rule, when we transfer reference counted values between C++ and Rust code, the responsibility to _increase_ the reference counter for sharing, is at the sender side. 
+As a general rule, when reference counted values are transferred between C++ and Rust code, the responsibility to _increase_ the reference counter for sharing, is at the sender side. 
 
 So for the C++ to Rust transfer:
 
-- If the ref counted instance is represented as a bare pointer, the reference count of a non-null pointer is increased before returning it to Rust. If that C++ function is called directly from the Rust side, then the reference counter is increased there.
+- If the ref counted instance is represented as a bare pointer, the reference count of a non-null pointer is increased before returning it to Rust. If that C++ function is called directly from the Rust side, then the reference counter is increased there. 
+
   For example:
 
   ```rust
@@ -90,7 +91,7 @@ So for the C++ to Rust transfer:
 And for the Rust to C++ case:
 
 - If the C++ code expects a bare pointer, it's probably safe to assume that the C++ function uses the instance temporarily only, and so the reference counter does not need to be increased before passing it.
-- If the C++ code expects a smart poiner, we'd increase the reference counter on the Rust side and then pass the pointer. On the C++ side, the pointer is wrapped into a smartpointer without increasing its reference count.
+- If the C++ code expects a smart poiner, the reference counter gets increased on the Rust side and then the pointer is passed. On the C++ side, the pointer is wrapped into a smartpointer without increasing its reference count.
 
 ### `Handle<T>`
 
@@ -130,12 +131,3 @@ impl Handle<SkPath> {
 }
 ```
 
-### `ValueHandle<T>`
-
-`ValueHandle` is used for all types can can be safely copied in memory and bindgen generated the correct layout for. It requires the `Clone` trait to be already existing for the wrapped type. 
-
-To implement `PartialEq`, the trait `NativePartialEq` must be implemented for the native type.
-
-Note, `ValueHandle` is in review right now and may be removed in the future.
-
- 
