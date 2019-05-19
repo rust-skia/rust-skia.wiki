@@ -36,7 +36,7 @@ pub fn translate(&mut self, delta: Vector);
 
 In general, the need of passing `T::default()` _should_ not be required when a function is called, even if the default value is obvious and the best choice.
 
-The rationale behind that is that deciding if a specific default value is correct needs more cognitive resources than _not_ specifing a value at all. Rust does not support optional parameters, but a cheap, `Option<T>` type. So instead of expecting _a_ value and assuming that the developer gets it to pass `T::default()` or `Default::default()`, a function _should_ expect the `Option<T>` type instead.
+The rationale is that to deciding if a default value is the correct one requires more cognitive resources than _not_ specifing a value at all. Rust does not support optional parameters, but an `Option<T>` type. So instead of expecting _a_ value and assuming that the developer gets it to pass `T::default()` or `Default::default()`, a function _should_ expect the `Option<T>` type instead.
 
 So instead of:
 
@@ -50,23 +50,23 @@ expect `Option<Point>` even though `Point::default()` is the reasonable default.
 pub fn scale(&mut self, (sx, sy): (f32, f32), pivot: Option<Point>);
 ```
 
-## Generic Traits
+## Impl Traits
 
 ### `impl Into<T>`
 
-Every function that takes a simple type, for which reasonable `From` traits are implemented, _should_ be generic and accept it via the `Into<T>` trait.
+Every function that takes a simple type, for which reasonable `From` traits are implemented, _should_ accept it via the `Into<T>` trait.
 
 So instead of `point: Point`, for which`From<(f32, f32)>` exists, prefer `point: impl Into<Point>` instead.
 
 ### `impl AsRef<T>`
 
-Every function that takes a wrapper type `Handle<T>` and `RCHandle<T>`, should be generic and accept it via the `AsRef<T>` trait.
+Every function that takes a wrapper `Handle<T>` or `RCHandle<T>` should be accept it via the `AsRef<T>` trait.
 
-Note that for these types, the trait `AsRef<T> for T` _must_ be implemented.
+Note that for these types, the trait `AsRef<T>` _must_ be implemented for `T`.
 
 ### `impl Into<Option<T>>`
 
-For every function that takes a simple type wrapped in an option, for which _no_ `From` trait's are implemented or usually not used, it's recommended to use `impl Into<Option<T>>` instead of `Option<T>` This change supports direct conversion from a value passed into `Some(value)`. So for a function signature that looks like `fn test(value: impl Into<Option<usize>>)`, the following invocations are possible:
+For every function that takes a simple type wrapped in an `Option<T>`, for which _no_ `From` trait's are implemented or are not used usually, it's recommended to use `impl Into<Option<T>>` instead of `Option<T>`. This change supports an implicit conversion from a value into `Some(value)`. So for a function signature that looks like `fn test(value: impl Into<Option<usize>>)`, the following invocations are possible:
 
 - `test(100)`
 - `test(Some(100))`
@@ -74,7 +74,7 @@ For every function that takes a simple type wrapped in an option, for which _no_
 
 ### Signature Upgrades
 
-This section attempts to collect implications and recommendations for upgrades from one signature to another.
+This section attempts to collect implications and recommendations for the upgrade path from one signature to another.
 
 #### Support passing `value` instead of `Some(value) ` when the function expects an `Option<T>`
 
