@@ -7,5 +7,5 @@ If you are considering to contribute or update Skia bindings, this is the first 
 - [[Wrapper Types]] describes the wrapper types we use to interface the more complex Skia types.
 - [[Simple Types]] describes how simple types, that are copyable are interfaced.
 - [[Naming Conventions]] describes some naming conventions we think are reasonable.
-- [[Function Signatures]] contains some recommendations for creating better function signatures.
+- [[Function Signatures]] contains recommendations to improve function signatures.
 
