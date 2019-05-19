@@ -51,9 +51,9 @@ impl NativeTransmutable<SkClipOp> for ClipOp {}
 #[test] fn test_clip_op_layout() { ClipOp::test_layout() }
 ```
 
-To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, `into_native()`. 
+To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, use `into_native()`. 
 
-Currently these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values were added.
+Currently these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values are added.
 
 References can be converted without copying by `native()` and `native_mut()` which also should work for when these types are used as arrays or slices.
 
@@ -94,6 +94,6 @@ bitflags! {
 }
 ```
 
-To convert from a C++ bitflag enum to Rust, the function `from_bits_truncate` _must_ be used, so that it's guaranteed that no invalid bits can appear in the Rust representation of that type.
+To convert from a C++ bitflag enum to Rust, the function `from_bits_truncate` _must_ be used, to guarantee that invalid bits won't survive in the conversion to the Rust value.
 
 To convert a Rust bitflag enum to C++, the function `bits` _should_ be used.
