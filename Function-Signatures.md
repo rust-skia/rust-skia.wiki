@@ -66,7 +66,7 @@ Note that for these types, the trait `AsRef<T>` _must_ be implemented for `T`.
 
 ### `impl Into<Option<T>>`
 
-For every function that takes a simple type wrapped in an `Option<T>`, for which _no_ `From` trait's are implemented or are not used usually, it's recommended to use `impl Into<Option<T>>` instead of `Option<T>`. This change supports an implicit conversion from a value into `Some(value)`. So for a function signature that looks like `fn test(value: impl Into<Option<usize>>)`, the following invocations are possible:
+For every function that takes a simple type wrapped in an `Option<T>`, for which _no_ `From` trait's are implemented or are not used usually, it's recommended to use `impl Into<Option<T>>` instead of `Option<T>`. This change supports an implicit conversion from a value into `Some(value)`, so that for a function `fn test(value: impl Into<Option<usize>>)` the following invocations are possible:
 
 - `test(100)`
 - `test(Some(100))`
@@ -93,4 +93,6 @@ This can be done by changing a `Option<T>` to an `impl Into<Option<T>>`:
   ```
 
   will lead to an compilation error after the change.
+
+This may break client invocations if they rely on the type inferencer for figuring out the type. For example, passing `Default::default()` _will_ result in an compilation error after the change. Assuming that `Default::default()` is an anti-patern anyways, passing `None` should be the preferred option here.
 
