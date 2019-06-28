@@ -11,11 +11,11 @@ If you are considering to contribute or update Skia bindings, this is the first 
 
 ## Repository Organization
 
-Besides of experimental and PR branches, this repository contains two branches. The `master` branch which is used for development and as the primary PR branch target, and the `release` branch that is used for packaging releases on the CI servers.
+Besides of experimental and PR branches, this repository contains two branches. The `master` branch is used for development and as the primary PR branch target, and the `release` branch is used for packaging releases on the CI servers.
 
 ## Release Process
 
 To release a new version of rust-skia, the version numbers in  `skia-bindings/Cargo.toml` and the `skia-safe/Cargo.toml` need to be increased in the `master` branch according to [Semantic Versioning 2.0.0](<https://semver.org/>). Note that in the `skia-safe/Cargo.toml` the version in the reference to the `skia-bindings/Cargo.toml` needs to adjusted, too.
 
-After that, the `master` branch must be merged to the `release` branch. This causes the CI to create binaries in the Releases tab of the GitHub project [skia-binaries](<https://github.com/rust-skia/skia-binaries/releases>), and the final crates in the Releases tab of the GitHub project [rust-skia](<https://github.com/rust-skia/rust-skia/releases>)
+After that, the `master` needs to be merged to the `release` branch. This causes the CI to create binaries in the Releases tab of the GitHub project [skia-binaries](<https://github.com/rust-skia/skia-binaries/releases>), and the final crates in the Releases tab of the GitHub project [rust-skia](<https://github.com/rust-skia/rust-skia/releases>).
 
