@@ -19,3 +19,11 @@ To release a new version of rust-skia, the version numbers in  `skia-bindings/Ca
 
 After that, the `master` needs to be merged to the `release` branch. This causes the CI to create binaries in the Releases tab of the GitHub project [skia-binaries](<https://github.com/rust-skia/skia-binaries/releases>), and the final crates in the Releases tab of the GitHub project [rust-skia](<https://github.com/rust-skia/rust-skia/releases>).
 
+## Updating Skia
+
+To update the Skia library that comes with skia-bindings, the following steps are mandatory:
+
+- Update the **submodule**.
+- Update the **hash** and the **branch** in the `README.md`, where it points to *"pending changes"*.
+- Update the Skia **hash** in the `[package.metadata]` in `skia-bindings/Cargo.toml`. Keep this hash as short as possible (7-10 characters), because it's used in file operations that may construct paths which exceed the maximum length on some systems.
+
