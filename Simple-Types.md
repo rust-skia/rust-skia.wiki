@@ -61,6 +61,21 @@ Currently these conversion function don't verify if the C++ enum values are vali
 
 References can be converted without copying by `native()` and `native_mut()` which also should work for when these types are used as arrays or slices.
 
+## Native Enum Types
+
+For certain Enum types, it's possible to reexport them from the generated bindings:
+
+```Rust
+pub use skia_bindings::skia_textlayout_RectHeightStyle as RectHeightStyle;
+```
+
+> Note: I would rather prefer to use a type alias here, but that would break the variant name completion in CLion.
+
+Things to consider before reexporting Enum types:
+
+- Enum variant names don't have prefixes or suffixes in Rust, so the bindgen generator needs to be configured to rename them.
+- If the type needs to implement the `Default` trait, it has to be done in the skia-bindings package.
+
 ## Simple Value Types
 
 Value types are defined in Rust as [newtypes](https://doc.rust-lang.org/rust-by-example/generics/new_types.html) with the following attributes:
