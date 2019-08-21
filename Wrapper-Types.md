@@ -145,3 +145,21 @@ impl Handle<SkPath> {
 }
 ```
 
+### `RefHandle<T>`
+
+This wrapper is used for C++ types that are stored on the heap exclusively:
+
+```rust
+type Paragraph = RefHandle<SkParagraph>;
+
+impl NativeDrop for SkParagraph {
+    fn drop(&mut self) {
+        unsafe { C_SkParagraph_delete(self) }
+    }
+}
+```
+
+`RefHandle<T>` also requires a `NativeDrop` implementation, but in contrast to `Handle<T>`, must invoke a function that destructs the object _and_ frees its memory.
+
+In C++, heap objects are usually wrapped with a `unque_ptr<T>` .
+
