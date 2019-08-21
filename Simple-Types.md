@@ -26,7 +26,7 @@ Functions accepting simple types that are passed by reference _should_ be generi
 
 ## Simple Enum Types
 
-Enum types and their constants are defined in Rust with the following attributes (to be discussed):
+Enum types and their constants are usually mirrored in Rust with the following attributes (to be discussed):
 
 ```rust
 #[derive(Copy, Clone, PartialEq, Eq, Debug)]
@@ -35,7 +35,7 @@ Enum types and their constants are defined in Rust with the following attributes
 
 Where `RT` is the representation integer type, currently this is either `u8` or `i32`.
 
-The enum itself is declared like a regular Rust enum:
+The enum itself is declared like a regular Rust Enum:
 
 ```rust
 pub enum ClipOp {
@@ -48,7 +48,11 @@ In addition to that, the `NativeTransmutable` trait needs to be implemented and 
 
 ```rust
 impl NativeTransmutable<SkClipOp> for ClipOp {}
-#[test] fn test_clip_op_layout() { ClipOp::test_layout() }
+
+#[test] 
+fn test_clip_op_layout() { 
+    ClipOp::test_layout() 
+}
 ```
 
 To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, use `into_native()`. 
@@ -66,18 +70,21 @@ Value types are defined in Rust as [newtypes](https://doc.rust-lang.org/rust-by-
 #[repr(transparent)]
 ```
 
-The value type is declared as a newtype and implements the `NativeTransmutable` trait, for example:
+Depending on the type, `PartialEq`, `Eq`, `Default`, `Debug` may be derived. The value type is declared as a newtype and must implement the `NativeTransmutable` trait, for example:
 
 ```rust
 struct Matrix(SkMatrix);
 
 impl NativeTransmutable<SkMatrix> for Matrix {}
-#[test] fn test_matrix_layout() { Matrix::test_layout() }
+
+#[test] fn test_matrix_layout() {
+    Matrix::test_layout() 
+}
 ```
 
 Like enum types, values can be converted from and to C++ with `from_native()` and `into_native()`. And references can be converted to native references or pointers with `native()` and `native_mut()`.
 
-## Bitflags Types
+## Bitflag Types
 
 are defined by using the `bitflags!` macro from the [bitflags crate](https://docs.rs/bitflags/1.0.4/bitflags/).
 
@@ -94,6 +101,7 @@ bitflags! {
 }
 ```
 
-To convert from a C++ bitflag enum to Rust, the function `from_bits_truncate` _must_ be used, to guarantee that invalid bits won't survive in the conversion to the Rust value.
+To convert from a C++ bitflag enum to Rust, the function `from_bits_truncate` _must_ be used, to strip off invalid bits in the conversion to the Rust value.
 
 To convert a Rust bitflag enum to C++, the function `bits` _should_ be used.
+
