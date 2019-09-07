@@ -11,14 +11,18 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   > Most important here is to change the Skia branch name and the current commit hash at the top of the `README.md` file.
 - [ ] Update & add new wrappers by diffing include files.  
   > Add TODOs for everything that can not be updated right now, and attempt to stay compatible with previous versions of skia-safe without trying too hard before version 1.0. Use `deprecated` attributes if needed.
+  - [ ] `codec/`
   - [ ] `core/`
-  - [ ] `gpu/` (vk / gl)
+  - [ ] `docs/`
+  - [ ] `effects/`
+  - [ ] `gpu/`
+    - [ ] `gl/`
+    - [ ] `vk/`
+  - [ ] `modules/`
+    - [ ] `skshaper/`
   - [ ] `pathops/`
   - [ ] `svg/`
-  - [ ] `utils/`
-  - [ ] `modules/skshaper`
-  - [ ] `modules/skparagraph`
-- [ ] ~One week before Chrome XX stable will be released? ([Schedule](https://www.chromestatus.com/features/schedule))
+  - [ ] `utils/`- [ ] ~One week before Chrome XX stable will be released? ([Schedule](https://www.chromestatus.com/features/schedule))
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
 - [ ] Do the hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Rebase on or merge with master.
