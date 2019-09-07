@@ -4,10 +4,10 @@ This template should be used for new Skia Milestone update PRs, which can be add
 
 This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 
-- [ ] Skia can be built.
+- [ ] Skia can be built ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.txt)).
 - [ ] skia-bindings.
 - [ ] skia-safe.
-- [ ] Update `README.md` ([rendered](https://github.com/USER/BRANCH))  
+- [x] Update `README.md` ([rendered](https://github.com/pragmatrix/rust-skia/blob/mXX/README.md))  
   > Most important here is to change the Skia branch name and the current commit hash at the top of the `README.md` file.
 - [ ] Update & add new wrappers by diffing include files.  
   > Add TODOs for everything that can not be updated right now, and attempt to stay compatible with previous versions of skia-safe without trying too hard before version 1.0. Use `deprecated` attributes if needed.
