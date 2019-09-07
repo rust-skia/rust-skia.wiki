@@ -1,3 +1,7 @@
+This template is recommended to be used for new Skia Milestone update PRs.
+
+---
+
 This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 
 - [ ] Skia can be built.
