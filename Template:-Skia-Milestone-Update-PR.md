@@ -13,6 +13,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   > Add TODOs for everything that can not be updated right now, and attempt to stay compatible with previous versions of skia-safe without trying too hard before version 1.0. Use `deprecated` attributes if needed.
   - [ ] `core/`
   - [ ] `gpu/` (vk / gl)
+  - [ ] `pathops/`
   - [ ] `svg/`
   - [ ] `utils/`
   - [ ] `modules/skshaper`
