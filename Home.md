@@ -11,7 +11,7 @@ If you are considering to contribute or update Skia bindings, this is the first 
 
 ## Repository Organization
 
-Besides of experimental and PR branches, this repository contains two branches. The `master` branch is used for development and as the primary PR branch target, and the `release` branch is used for packaging releases on the CI servers.
+Besides of experimental and PR branches, this repository contains two branches. The `master` branch is used for development and as the primary PR branch target, and the `release` branch is used for building and releasing prebuilt binaries on the CI servers.
 
 ## Release Process
 
