@@ -6,7 +6,7 @@ If the type can be represented as a bit-for-bit in Rust, it should be marked as
 
 `NativeTransmutable<[CppType]> for [RustType] {}`, 
 
-which adds a few functions into scope that can be used to access instances of the C++ / Rust type without copying it.
+which provides functions that can be used to access instances of the C++ / Rust type without copying it.
 
 ## Conversions
 
