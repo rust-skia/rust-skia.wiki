@@ -26,10 +26,25 @@ Functions accepting simple types that are passed by reference _should_ be generi
 
 ## Simple Enum Types
 
-Enum types and their constants are usually mirrored in Rust with the following attributes (to be discussed):
+Enum types and their variant names are usually rewritten in the binding generator in  `build_support/skia.rs` and re-exported from skia-safe:
 
 ```rust
-#[derive(Copy, Clone, PartialEq, Eq, Debug)]
+pub use skia_bindings::BlendMode as BlendMode;
+```
+
+To verify that the binding generator properly rewrites the variant names, a small test case should be added, like:
+
+```rust
+#[test]
+fn test_blend_mode_naming() {
+    let _ = BlendMode::SrcOver;
+}
+```
+
+If rewriting is not possible, an enum type can be mirrored in Rust with the following attributes:
+
+```rust
+#[derive(Copy, Clone, PartialEq, Eq, Debug, Hash)]
 #[repr(RT)]
 ```
 
@@ -44,11 +59,10 @@ pub enum ClipOp {
 }
 ```
 
-In addition to that, the `NativeTransmutable` trait needs to be implemented and a small test function to proove that the representation type matches in size:
+In addition to that, the `NativeTransmutable` trait needs to be implemented and a small test function to prove that the representation type matches in size:
 
 ```rust
 impl NativeTransmutable<SkClipOp> for ClipOp {}
-
 #[test] 
 fn test_clip_op_layout() { 
     ClipOp::test_layout() 
@@ -57,9 +71,9 @@ fn test_clip_op_layout() {
 
 To convert from a C++ enum the function `from_native()` is used, to convert to a C++ enum, use `into_native()`. 
 
-Currently these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values are added.
+Currently, these conversion function don't verify if the C++ enum values are valid Rust values, so to be on the safe side, the Rust side has to be updated to match the Skia library when enum values are added.
 
-References can be converted without copying by `native()` and `native_mut()` which also should work for when these types are used as arrays or slices.
+References can be converted without copying by `native()` and `native_mut()`, which also works for arrays and slices.
 
 ## Native Enum Types
 
