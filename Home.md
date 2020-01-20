@@ -25,5 +25,5 @@ To update the Skia library that comes with skia-bindings, the following steps ar
 
 - Update the **submodule**.
 - Update the **hash** and the **branch** in the `README.md`, where it points to *"pending changes"*.
-- Update the Skia **hash** in the `[package.metadata]` in `skia-bindings/Cargo.toml`. Keep this hash as short as possible (use `git rev-parse --short HEAD`), because it's used in file operations that may construct paths which exceed the maximum length on some systems.
+- Update the Skia **hash** in the `[package.metadata]` in `skia-bindings/Cargo.toml`. Keep this hash as short as possible (use `git rev-parse --short HEAD`), because it's used in file operations that may construct paths that exceed the maximum length on some systems.
 
