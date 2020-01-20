@@ -1,8 +1,12 @@
 This is the Wiki for rust-skia, a project to make the Skia C++ library accessible from Rust in a safe way.
 
+## Contributing
+
+If you are considering to contribute to rust-skia, the first step is to read the [contribution guidelines](https://github.com/rust-skia/rust-skia/blob/master/CONTRIBUTING.md).
+
 ## Safe Rust API Conventions & Interfacing Patterns
 
-If you are considering to contribute or update Skia bindings, this is the first step to get an overview how it's done.
+For adding or updating bindings, the following documents are recommended:
 
 - [[Wrapper Types]] describes the wrapper types we use to interface the more complex Skia types.
 - [[Simple Types]] describes how simple types, that are copyable are interfaced.
