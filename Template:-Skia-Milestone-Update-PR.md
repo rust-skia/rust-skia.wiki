@@ -29,3 +29,4 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 - [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Rebase on or merge with master.
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
+- [ ] Do one final review of all the changes.
