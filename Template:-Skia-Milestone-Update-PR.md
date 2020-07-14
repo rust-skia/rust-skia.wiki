@@ -29,7 +29,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 - [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Rebase on or merge with master.
 - [ ] Builds with `RUSTFLAGS=-Clink-dead-code` on Windows (#318)  
-  ```
+  ```bash
   RUSTFLAGS=-Clink-dead-code (cd skia-org && cargo build -vv --features gl,vulkan,textlayout)
   ```
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
