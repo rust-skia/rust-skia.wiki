@@ -19,8 +19,8 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     - [ ] `mtl/`
     - [ ] `vk/`
   - [ ] `modules/`
-    - [ ] `skparagraph/`
-    - [ ] `skshaper/`
+    - [ ] `paragraph/`
+    - [ ] `shaper/`
   - [ ] `pathops/`
   - [ ] `svg/`
   - [ ] `utils/`
