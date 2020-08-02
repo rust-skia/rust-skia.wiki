@@ -4,7 +4,24 @@ In Rust, wrapper types are used to encapsulate C++ types. This page attempts to 
 
 #### Interfacing
 
-In general and for all wrapper types, the C++ (native) object can be accessed by the `.native()` or `.native_mut() `functions that return a reference to object's type. These two functions are used to convert a rust handle into a native object reference and is alose used to invoke the bindgen generated C++ functions.
+In general and for all wrapper types, the C++ object can be accessed by the `.native()` or `.native_mut() `functions that return a reference to the native object. These functions are mostly used to invoke the [bindgen](https://github.com/rust-lang/rust-bindgen) generated C++ methods.
+
+#### Send & Sync
+
+The strategy for deciding if Send & Sync are implemented:
+
+- `RCHandle<>`:
+  - Default: not Send nor Sync but `clone()` is supported and reference counted types can be sent between threads when their reference counter is 1 with 
+a `Sendable<>` wrapper type.
+  - Send & Sync may be implemented if either
+    - The type is immutable.
+    - The type is explicitly stated as thread safe in the Skia documentation.
+- `Handle<>`,  `RefHandle<>`:
+  - Default: not Send nor Sync
+  - Send & Sync may always be implemented except
+    - if the type refers to other types.
+    - if there is some kind of "unprotected" interior mutability involved (volatile fields, caches that are modified without a mutex, etc.).
+    - if the type is not meant to be shared (this is somewhat subjective).
 
 ### `RCHandle<T>`
 
