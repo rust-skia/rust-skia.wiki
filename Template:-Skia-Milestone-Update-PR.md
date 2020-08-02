@@ -24,6 +24,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   - [ ] `pathops/`
   - [ ] `svg/`
   - [ ] `utils/`
+- [ ] Review Send & Sync implementations for new wrappers.
 - [ ] ~One week before Chrome XX stable will be released? ([Schedule](https://www.chromestatus.com/features/schedule))
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
 - [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
