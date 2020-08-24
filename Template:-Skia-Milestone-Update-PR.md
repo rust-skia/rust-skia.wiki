@@ -33,5 +33,5 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 - [ ] Do one final review of all the changes.
 - [ ] Builds with `RUSTFLAGS=-Clink-dead-code` on Windows (#318):
   ```bash
-  RUSTFLAGS=-Clink-dead-code (cd skia-org && cargo build -vv --features gl,vulkan,textlayout)
+  RUSTFLAGS=-Clink-dead-code (cd skia-org && cargo build -vv --features gl,vulkan,d3d,textlayout)
   ```
