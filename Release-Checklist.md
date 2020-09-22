@@ -11,8 +11,8 @@
 - [ ] `git checkout release`
 - [ ] `git merge master --ff-only`
 - [ ] Run crate specific tests:
-  - [ ] `make crate-bindings-binaries` which forces a build by downloading prebuilt Skia binaries.
-  - [ ] `make crate-bindings-build` which forces a build by downloading the Skia sources.
+  - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
+  - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.
 - [ ] Publish
   - [ ] `make publish-only`
   - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
