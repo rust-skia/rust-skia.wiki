@@ -1,7 +1,7 @@
 - [ ] Update versions according to semantic versioning:
   - [ ] `skia-bindings/Cargo.toml`
     - [ ] Update the `version`.
-    - [ ] Update the `[package.metadata]`'s `skia` to point to the tag of the `skia-bindings/skia/` submodule.
+    - [ ] Update the `[package.metadata]`'s `skia` entry to point to the tag of the `skia-bindings/skia/` submodule.
   - [ ] `skia-safe/Cargo.toml`
     - [ ] Update the `version`.
     - [ ] Update the version of the dependency to skia-bindings.
