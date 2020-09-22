@@ -8,7 +8,8 @@
   - [ ] `README.md` update the two tags at the top that point to the tag of the `skia-bindings/skia/` submodule.
 - [ ] Commit changes to `master`.
 - [ ] Push `master`.
-- [ ] Merge `master` to `release` (with `--ff-only`).
+- [ ] `git checkout release`
+- [ ] `git merge master --ff-only`
 - [ ] Run crate specific tests:
   - [ ] `make crate-bindings-binaries` which forces a build by downloading prebuilt Skia binaries.
   - [ ] `make crate-bindings-build` which forces a build by downloading the Skia sources.
