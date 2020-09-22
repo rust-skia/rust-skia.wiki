@@ -4,7 +4,7 @@
     - [ ] Update the `[package.metadata]`'s `skia` entry to point to the tag of the `skia-bindings/skia/` submodule.
   - [ ] `skia-safe/Cargo.toml`
     - [ ] Update the `version`.
-    - [ ] Update the version of the dependency to skia-bindings.
+    - [ ] Update the version of the dependency to `../skia-bindings`.
   - [ ] `README.md` update the two tags at the top that point to the tag of the `skia-bindings/skia/` submodule.
 - [ ] Commit changes to `master`.
 - [ ] Push `master`.
