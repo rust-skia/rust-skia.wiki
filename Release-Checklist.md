@@ -1,0 +1,19 @@
+- [ ] Update versions according to semantic versioning:
+  - [ ] `skia-bindings/Cargo.toml`
+    - [ ] Update the `version`.
+    - [ ] Update the `[package.metadata]`'s `skia` to point to the tag of the `skia-bindings/skia/` submodule.
+  - [ ] `skia-safe/Cargo.toml`
+    - [ ] Update the `version`.
+    - [ ] Update the version of the dependency to skia-bindings.
+  - [ ] `README.md` update the two tags at the top that point to the tag of the `skia-bindings/skia/` submodule.
+- [ ] Commit changes to `master`.
+- [ ] Push `master`.
+- [ ] Merge `master` to `release` (with `--ff-only`).
+- [ ] Run crate specific tests:
+  - [ ] `make crate-bindings-binaries` which forces a build by downloading prebuilt Skia binaries.
+  - [ ] `make crate-bindings-build` which forces a build by downloading the Skia sources.
+- [ ] Publish
+  - [ ] `make publish-only`
+  - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
+- [ ] Update docs
+  - [ ] `make update-doc`
