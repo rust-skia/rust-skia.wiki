@@ -6,9 +6,13 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 
 - [x] Update `README.md` ([rendered](https://github.com/pragmatrix/rust-skia/blob/mXX/README.md))  
   > Most important here is to change the Skia branch name and the current Skia submodule tag at the top of the `README.md` file.
-- [ ] Skia can be built ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.txt)).
-- [ ] skia-bindings.
-- [ ] skia-safe: Update & add new wrappers by diffing include files.  
+- [ ] Diff the the following files to see if the build organization has changed significantly:
+  - [ ] `/BUILD.gn`
+  - [ ] `/modules/skshaper/BUILD.gn`
+  - [ ] `/modules/paragraph/BUILD.gn`
+- [ ] Skia builds ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.txt)).
+- [ ] `/skia-bindings` builds.
+- [ ] `/skia-safe`: Update & add new wrappers by diffing include files.  
   > Add TODOs for everything that can not be updated right now, and attempt to stay compatible with previous versions of skia-safe without trying too hard before version 1.0. Use `deprecated` attributes if needed.
   - [ ] `codec/`
   - [ ] `core/`
