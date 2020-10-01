@@ -18,3 +18,4 @@
   - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
 - [ ] Update docs
   - [ ] `make update-doc`
+- [ ] Add a new tag and release notes to the `release` branch.
