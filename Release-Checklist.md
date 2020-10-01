@@ -1,3 +1,5 @@
+## For every release candidate:
+
 - [ ] Update versions according to semantic versioning:
   - [ ] `skia-bindings/Cargo.toml`
     - [ ] Update the `version` entry.
@@ -10,6 +12,11 @@
 - [ ] Push `master`.
 - [ ] `git checkout release`
 - [ ] `git merge master --ff-only`
+- [ ] `git push upstream release`, which should build all the binaries.
+
+## For the final release:
+
+- [ ] `git checkout release`
 - [ ] Run crate specific tests:
   - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
   - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.
