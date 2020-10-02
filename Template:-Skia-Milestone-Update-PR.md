@@ -32,9 +32,9 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 - [ ] Review Send & Sync implementations for new wrappers.
 - [ ] ~One week before Chrome XX stable will be released? ([Schedule](https://www.chromestatus.com/features/schedule))
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
-- [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Rebase on or merge with master.
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
+- [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Do one final review of all the changes.
 - [ ] Builds with `RUSTFLAGS=-Clink-dead-code` on Windows (#318):
   ```bash
