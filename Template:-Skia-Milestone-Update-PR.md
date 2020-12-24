@@ -30,7 +30,6 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   - [ ] `svg/`
   - [ ] `utils/`
 - [ ] Review Send & Sync implementations for new wrappers.
-- [ ] ~One week before Chrome XX stable will be released? ([Schedule](https://www.chromestatus.com/features/schedule))
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
 - [ ] Rebase on or merge with master.
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
