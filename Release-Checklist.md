@@ -21,8 +21,11 @@
   - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
   - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.
 - [ ] Publish
-  - [ ] `make publish-only`
-  - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
+  - If skia-bindings & skia-safe has been updated:
+    - [ ] `make publish-only`
+    - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
+  - If only skia-safe has been updated:
+    - [ ] `make publish-safe`
 - [ ] Update docs
   - [ ] `make update-doc`
 - [ ] Add a new tag and release notes to the `release` branch.
