@@ -42,7 +42,8 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     ```
   - [ ] Cross-compiles to macOS ARM (#466):
     ```bash
-    cargo run -vv --features gl,vulkan,metal,textlayout,webp --target aarch64-apple-darwin
+    cargo build -vv -p skia-safe --features gl,vulkan,metal,textlayout,webp --target aarch64-apple-darwin
+    cargo run -vv --features vulkan,metal,textlayout,webp --target aarch64-apple-darwin
     ```
     Command should fail with `Bad CPU type in executable (os error 86)` on Intel machines.
 - [ ] Do one final review of all the changes.
