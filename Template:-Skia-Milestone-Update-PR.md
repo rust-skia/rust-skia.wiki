@@ -44,5 +44,5 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     ```bash
     cargo run -vv --features gl,vulkan,metal,textlayout,webp --target aarch64-apple-darwin
     ```
-    Command should fail with a invalid binary message.
+    Command should fail with `Bad CPU type in executable (os error 86)` on Intel machines.
 - [ ] Do one final review of all the changes.
