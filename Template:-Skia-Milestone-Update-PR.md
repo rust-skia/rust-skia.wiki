@@ -40,7 +40,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     ```bash
     RUSTFLAGS=-Clink-dead-code cargo build -vv --features gl,vulkan,d3d,textlayout,webp
     ```
-  - [ ] Cross-compiles to macOS ARM (#466):
+  - [ ] Cross-compiles to macOS ARM (#466) (`gl` builds of skia-org don't compile, but `skia-safe` does):
     ```bash
     cargo build -vv -p skia-safe --features gl,vulkan,metal,textlayout,webp --target aarch64-apple-darwin
     cargo run -vv --features vulkan,metal,textlayout,webp --target aarch64-apple-darwin
