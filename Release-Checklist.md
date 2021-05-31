@@ -21,7 +21,7 @@
   - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
   - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.
 - [ ] Publish
-  - If skia-bindings & skia-safe has been updated:
+  - If skia-bindings & skia-safe have been updated:
     - [ ] `make publish-only`
     - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
   - If only skia-safe has been updated:
