@@ -43,5 +43,5 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     ```
     Command should fail with `Bad CPU type in executable (os error 86)` on Intel machines.
 - [ ] Do one final review of all the changes.
-- [ ] Fix `cargo doc` warnings.
+- [ ] Run `cargo doc` with all features and fix all warnings.
 
