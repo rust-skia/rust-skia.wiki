@@ -37,12 +37,6 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
 - [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
 - [ ] Test builds we don't do on the CI:
-  - [ ] Cross-compiles to macOS ARM (#466) (`gl` builds of skia-org don't compile, but `skia-safe` does):
-    ```zsh
-    cargo build -vv -p skia-safe --features gl,vulkan,metal,textlayout,webp --target aarch64-apple-darwin
-    cargo run -vv --features vulkan,metal,textlayout,webp --target aarch64-apple-darwin
-    ```
-    Command should fail with `Bad CPU type in executable (os error 86)` on Intel machines.
   - [ ] Compiles to Catalyst targets on macOS (#548).
     ```zsh
     make macos-qa
