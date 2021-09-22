@@ -13,6 +13,11 @@
 - [ ] `git checkout release`
 - [ ] `git merge master --ff-only`
 - [ ] `git push upstream release`, which should build all the binaries.
+- [ ] `release` goes through CI
+- [ ] Verify artifacts visually
+  - [ ] `linux-qa`
+  - [ ] `macos-qa`
+  - [ ] `windows-qa`
 
 ## For the final release:
 
