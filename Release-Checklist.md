@@ -14,13 +14,14 @@
 - [ ] `git merge master --ff-only`
 - [ ] `git push upstream release`, which should build all the binaries.
 - [ ] `release` goes through CI
-- [ ] Verify artifacts visually
-  - [ ] `linux-qa`
-  - [ ] `macos-qa`
-  - [ ] `windows-qa`
+
 
 ## For the final release:
 
+- [ ] `release` branch: Verify artifacts visually
+  - [ ] `linux-qa`
+  - [ ] `macos-qa`
+  - [ ] `windows-qa`
 - [ ] `git checkout release`
 - [ ] Run crate specific tests:
   - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
