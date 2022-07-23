@@ -1,4 +1,4 @@
-## For every release candidate:
+## For every release candidate
 
 - [ ] Update versions according to semantic versioning:
   - [ ] `skia-bindings/Cargo.toml`
@@ -16,7 +16,7 @@
 - [ ] `release` goes through CI
 
 
-## For the final release:
+## For the final release
 
 - [ ] `release` branch: Verify artifacts visually
   - [ ] `linux-qa`
@@ -24,8 +24,9 @@
   - [ ] `windows-qa`
 - [ ] `git checkout release`
 - [ ] Run crate specific tests:
-  - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries.
-  - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.
+  - [ ] `make crate-bindings-binaries` which builds the crate by downloading prebuilt Skia binaries. 
+  - [ ] `make crate-bindings-build` which builds the crate by downloading the Skia sources.  
+  Expect both builds to finish successfully. Errors after that can be ignored.
 - [ ] Publish
   - If skia-bindings & skia-safe have been updated:
     - [ ] `make publish-only`
