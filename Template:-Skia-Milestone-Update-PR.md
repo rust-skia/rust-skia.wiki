@@ -8,6 +8,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   > Most important here is to change the Skia branch name and the current Skia submodule tag at the top of the `README.md` file.
 - [ ] Diff the the following files to see if the build organization has changed significantly:
   - [ ] `/BUILD.gn`
+  - [ ] `/gn/*` (recursively)
   - [ ] `/modules/skshaper/BUILD.gn`
   - [ ] `/modules/paragraph/BUILD.gn`
 - [ ] Skia builds ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.txt)).
