@@ -33,6 +33,7 @@
     - [ ] If the previous steps failed publishing skia-safe, because skia-bindings is not listed yet, run `make publish-safe`.
   - If only skia-safe has been updated:
     - [ ] `make publish-safe`
+- [ ] `make crate-post-release-test` (should output "Hello, world!")
 - [ ] Update docs
   - [ ] `make update-doc`
 - [ ] Add a new tag and release notes to the `release` branch.
