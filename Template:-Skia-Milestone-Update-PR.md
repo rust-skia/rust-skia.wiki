@@ -19,6 +19,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   - [ ] `core/`
   - [ ] `docs/`
   - [ ] `effects/`
+  - [ ] `encode_/`
   - [ ] `gpu/`
     - [ ] `d3d/`
     - [ ] `gl/`
