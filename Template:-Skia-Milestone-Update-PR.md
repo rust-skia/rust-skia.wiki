@@ -33,6 +33,8 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     - [ ] `shaper/`
   - [ ] `private/base/*`
     - [ ] `SkPoint_impl.h`
+    - [ ] `private/chromium/GrSurfaceCharacterization.h`
+
 - [ ] Review `Send` & `Sync` implementations for new wrappers.
 - [ ] Review `Debug` implementation for new wrapper types and functions.
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
