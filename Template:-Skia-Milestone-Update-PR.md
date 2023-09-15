@@ -36,6 +36,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     - [ ] `SkPoint_impl.h`
 - [ ] Review `Send` & `Sync` implementations for new wrappers.
 - [ ] Review `Debug` implementation for new wrapper types and functions.
+- [ ] Release date of the matching Chrome version in less than 7 days?
 - [ ] Any pending changes in the Skia `chrome/mXX` branch that aren't synchronized yet?
 - [ ] Rebase on or merge with master.
 - [ ] Do the `rust-skia:` commits in the `skia-bindings/skia` subdirectory match with `master` (`make diff-skia`).
