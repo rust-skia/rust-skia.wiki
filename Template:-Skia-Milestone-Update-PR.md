@@ -32,6 +32,7 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   - [ ] `modules/`
     - [ ] `paragraph/`
     - [ ] `shaper/`
+  - [ ] `private/SkShadowFlags.h`
   - [ ] `private/base/*`
     - [ ] `SkPoint_impl.h`
 - [ ] Review `Send` & `Sync` implementations for new wrappers.
