@@ -50,5 +50,5 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
     make macos-qa
     ```
 - [ ] Do one final review of all the changes.
-- [ ] Run `cargo doc` with all features and fix all warnings.
+- [ ] Run `make doc` and fix all warnings.
 
