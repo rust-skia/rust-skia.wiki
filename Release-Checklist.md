@@ -11,6 +11,7 @@
 - [ ] Commit changes to `master`.
 - [ ] Push `master`.
 - [ ] `git checkout release`
+- [ ] `git pull upstream release`
 - [ ] `git merge master --ff-only`
 - [ ] `git push upstream release`, which should build all the binaries.
 - [ ] `release` goes through CI
