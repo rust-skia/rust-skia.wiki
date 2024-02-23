@@ -93,7 +93,7 @@ For example:
   extern "C" SkImage* C_SkImage_MakeFromBitmap(const SkBitmap* bitmap) {
       return SkImage::MakeFromBitmap(*bitmap).release();
   }
-```
+  ```
   
 and called from Rust:
   
