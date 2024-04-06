@@ -10,7 +10,9 @@ This PR updates rust-skia to support Skia's `chrome/mXX` branch.
   - [ ] `/BUILD.gn`
   - [ ] `/gn/*` (recursively)
   - [ ] `/modules/skshaper/BUILD.gn`
+  - [ ] `/modules/skshaper/skshaper.gni`
   - [ ] `/modules/paragraph/BUILD.gn`
+  - [ ] `/modules/paragraph/skparagraph.gni`
 - [ ] Skia builds ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.md)).
 - [ ] `/skia-bindings` builds.
 - [ ] `/skia-safe`: Update & add new wrappers by diffing include files.  
