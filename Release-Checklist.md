@@ -37,4 +37,4 @@
 - [ ] `make crate-post-release-test` (should output "Hello, world!")
 - [ ] Update docs
   - [ ] `make update-doc`
-- [ ] Add a new tag and release notes to the `release` branch.
+- [ ] Create a new GitHub release from the `release` branch.
