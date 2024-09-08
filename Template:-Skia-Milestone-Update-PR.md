@@ -34,6 +34,8 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
   - [ ] `modules/`
     - [ ] `paragraph/`
     - [ ] `shaper/`
+    - [ ] `skresources/`
+    - [ ] `svg/`
   - [ ] `private/base/*`
     - [ ] `SkPoint_impl.h`
 - [ ] Review `Send` & `Sync` implementations for new wrappers.
