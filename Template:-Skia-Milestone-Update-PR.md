@@ -45,13 +45,8 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
 - [ ] Rebase on or merge with master.
 - [ ] Do the `rust-skia:` commits in the `skia-bindings/skia` subdirectory match with `master` (`make diff-skia`).
 - [ ] Update versions of `skia-bindings/Cargo.toml` and `skia-safe/Cargo.toml` and also add the version to the new `deprecated` attributes.
-- [ ] Do the tags/hashes in `skia-bindings/Cargo.toml` under `[package.metadata]` match the submodules `depot_tools` and `skia`?
+- [ ] Does the tag/hash in `skia-bindings/Cargo.toml` under `[package.metadata]` match the `skia` submodule?
 - [ ] Review API changes: `make diff-api`.
-- [ ] Test builds we don't do on the CI:
-  - [ ] Compiles to Catalyst targets on macOS (#548).
-    ```zsh
-    make macos-qa
-    ```
 - [ ] Do one final review of all the changes.
 - [ ] Run `make doc` and fix all warnings.
 
