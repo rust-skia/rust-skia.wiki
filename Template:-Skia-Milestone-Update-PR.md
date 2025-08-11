@@ -23,9 +23,7 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
   - [ ] `effects/`
   - [ ] `encode/`
   - [ ] `gpu/`
-    - [ ] `d3d/`
     - [ ] `ganesh/`
-    - [ ] `gl/`
     - [ ] `mtl/`
     - [ ] `vk/`
   - [ ] `pathops/`
