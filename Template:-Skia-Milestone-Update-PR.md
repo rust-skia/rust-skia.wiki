@@ -13,6 +13,8 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
   - [ ] `/modules/skshaper/skshaper.gni`
   - [ ] `/modules/paragraph/BUILD.gn`
   - [ ] `/modules/paragraph/skparagraph.gni`
+  - [ ] `/modules/svg/BUILD.gn`
+  - [ ] `/modules/svg/svg.gni`
 - [ ] Skia builds ([release notes](https://github.com/google/skia/blob/chrome/mXX/RELEASE_NOTES.md)).
 - [ ] `/skia-bindings` builds.
 - [ ] `/skia-safe`: Update & add new wrappers by diffing include files.  
