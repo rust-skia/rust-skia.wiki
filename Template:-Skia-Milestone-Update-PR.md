@@ -34,6 +34,7 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
   - [ ] `modules/`
     - [ ] `paragraph/`
     - [ ] `shaper/`
+    - [ ] `skottie/`
     - [ ] `skresources/`
     - [ ] `svg/`
   - [ ] `private/base/*`
