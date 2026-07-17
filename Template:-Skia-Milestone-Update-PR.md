@@ -39,8 +39,6 @@ This PR aligns rust-skia with Skia's `chrome/mXX` branch.
     - [ ] `skottie/`
     - [ ] `skresources/`
     - [ ] `svg/`
-  - [ ] `private/base/*`
-    - [ ] `SkPoint_impl.h`
 - [ ] Look for `todo!()` macros. 
 - [ ] Review `Send` & `Sync` implementations for new wrappers.
 - [ ] Review `Debug` implementation for new wrapper types and functions.
